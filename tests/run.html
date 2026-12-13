@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKG TESTS 运行中</title>
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/views.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<style>
+  body { padding: 0; }
+  #shell { display: none; }            /* 渲染测试用的页面骨架，不需要真的看见 */
+  #report { padding: 16px; }
+  #report pre { background: rgba(0, 0, 0, 0.45); padding: 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
+  body[data-result="fail"] #report h1 { color: #f0a1a8; }
+  body[data-result="pass"] #report h1 { color: #7fe0cf; }
+</style>
+</head>
+<body data-result="running">
+<div id="shell">
+  <nav id="tabs"></nav>
+  <input id="search-input" class="field" type="search"><div id="search-results"></div>
+  <div id="bookbar" class="bookbar hidden"></div>
+  <main id="main" class="page" tabindex="-1" style="width:1400px"></main>
+  <div id="tooltip" class="tooltip"></div>
+  <div id="toast" class="toast-root"></div>
+  <div id="modal-root"></div>
+<div id="print-root"></div>
+</div>
+<div id="report"><h1>文学知识图谱 · 测试</h1><pre id="out">正在运行……</pre></div>
+
+<!-- 与 index.html 相同的引擎脚本（顺序一致） -->
+<script src="../assets/js/core/util.js"></script>
+<script src="../assets/js/core/registry.js"></script>
+<script src="../assets/js/core/time.js"></script>
+<script src="../assets/js/core/index.js"></script>
+<script src="../assets/js/core/query.js"></script>
+<script src="../assets/js/core/validate.js"></script>
+<script src="../assets/js/core/store.js"></script>
+<script src="../assets/js/core/router.js"></script>
+<script src="../assets/js/core/search.js"></script>
+<script src="../assets/js/core/loader.js"></script>
+<script>window.LKG = window.LKG || {}; LKG.cfg = { embedded: [] };</script>
+<script src="../assets/js/ui/ui.js"></script>
+<script src="../assets/js/ui/layout.js"></script>
+<script src="../assets/js/ui/graph.js"></script>
+<script src="../assets/js/ui/timeslider.js"></script>
+<script src="../assets/js/views/common.js"></script>
+<script src="../assets/js/views/notes.js"></script>
+<script src="../assets/js/views/characters.js"></script>
+<script src="../assets/js/views/entity.js"></script>
+<script src="../assets/js/views/pages.js"></script>
+<script src="../assets/js/views/events.js"></script>
+<script src="../assets/js/views/families.js"></script>
+<script src="../assets/js/views/info.js"></script>
+<script src="../assets/js/views/mind.js"></script>
+<script src="../assets/js/views/exporter.js"></script>
+<script src="../assets/js/views/reader.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="harness.js"></script>
+
+<!-- 示例数据（虚构小故事，用来验证引擎行为） -->
+<script src="fixtures/sample/book.js"></script>
+<script src="fixtures/sample/characters.js"></script>
+<script src="fixtures/sample/relations.js"></script>
+<script src="fixtures/sample/events.js"></script>
+<script src="fixtures/sample/knowledge.js"></script>
+<script src="fixtures/sample/themes.js"></script>
+<script src="fixtures/sample/families.js"></script>
+<script src="fixtures/sample/decisions.js"></script>
+<script src="fixtures/sample/chapters.js"></script>
+
+<script>
+  LKG.registry.catalog([{ id: 'sample', title: '渡口（示例数据）', dir: 'fixtures/sample/', files: [] }]);
+  try { localStorage.removeItem('lkg.reader.v1'); } catch (e) {}
+  LKG.registry.assemble('sample');
+  LKG.registry.get('sample').searchIndex = LKG.search.build(LKG.registry.get('sample'));
+</script>
+
+<!-- 测试用例 -->
+<script src="core.test.js"></script>
+<script src="views.test.js"></script>
+<script src="views2.test.js"></script>
+
+<script>
+  // 给渲染测试一点时间完成布局，再汇总结果
+  window.addEventListener('load', function () { setTimeout(function () { LKG.test.run(); }, 60); });
+</script>
+</body>
+</html>

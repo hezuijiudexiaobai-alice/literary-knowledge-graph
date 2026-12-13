@@ -1,0 +1,15 @@
+# Python 运行时产生的文件
+__pycache__/
+*.pyc
+
+# 单文件打包的产物：需要时运行  python tools/build_single_file.py  生成
+dist/
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

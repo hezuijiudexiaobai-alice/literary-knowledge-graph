@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="文学知识图谱：人物关系网络、事件因果链、家族谱系、信息流、人性心理、主题与阅读研究。">
+<meta name="color-scheme" content="dark">
+<title>文学知识图谱</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6' cy='6' r='3' fill='%238bb8ff'/%3E%3Ccircle cx='18' cy='8' r='3' fill='%237fe0cf'/%3E%3Ccircle cx='12' cy='18' r='3' fill='%23f4c77d'/%3E%3Cpath d='M8 7.5l7.5 0M7 8.5l4 7M16.5 10.5l-3.5 5' stroke='%23a8b7cc' stroke-width='1.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/views.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/" aria-label="文学知识图谱 首页">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6.5l8 0M5.5 7.5l5.5 9M16.5 10l-5 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="4" cy="6.5" r="2.6" fill="currentColor"/><circle cx="15" cy="6.5" r="2.6" fill="currentColor"/><circle cx="12" cy="19.5" r="2.6" fill="currentColor"/></svg></span>
+      <span>文学知识图谱<small>LITERARY KNOWLEDGE GRAPH</small></span>
+    </a>
+    <nav id="tabs" class="tabs" aria-label="主导航"></nav>
+    <div class="searchbox">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search-input" class="field" type="search" placeholder="搜索人物、事件、主题、章节、我的笔记…（按 / 聚焦）" aria-label="搜索" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <div id="search-results" role="listbox" aria-label="搜索结果"></div>
+    </div>
+    <button id="menu-toggle" class="btn-icon" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="tabs">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+<div id="bookbar" class="bookbar hidden"></div>
+
+<noscript><div class="page"><section class="card"><h2>需要开启 JavaScript</h2><p>知识图谱完全在浏览器本地运行，请允许此页面使用 JavaScript。</p></section></div></noscript>
+
+<main id="main" class="page" tabindex="-1"></main>
+
+<footer class="site-footer"><div class="page">
+  <b>使用说明</b>：本站完全在浏览器本地运行，不需要联网。阅读进度与笔记只保存在当前浏览器里，可在「阅读研究」中导出备份。<br>
+  <span class="muted">图谱中标注为「原著事实」的内容对应原著章节；「解读」「延伸思考」是图谱编制者的理解，不代表作者原话；「待核实」表示尚未对照原著确认。</span>
+</div></footer>
+
+<div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+<div id="toast" class="toast-root" aria-live="polite"></div>
+<div id="modal-root"></div>
+<div id="print-root"></div>
+<div id="fatal" class="fatal hidden" role="alert"></div>
+
+<!-- 引擎（顺序加载，无构建步骤） -->
+<script src="assets/js/core/util.js"></script>
+<script src="assets/js/core/registry.js"></script>
+<script src="assets/js/core/time.js"></script>
+<script src="assets/js/core/index.js"></script>
+<script src="assets/js/core/query.js"></script>
+<script src="assets/js/core/validate.js"></script>
+<script src="assets/js/core/store.js"></script>
+<script src="assets/js/core/router.js"></script>
+<script src="assets/js/core/search.js"></script>
+<script src="assets/js/core/loader.js"></script>
+<script>window.LKG = window.LKG || {}; LKG.cfg = { embedded: [] };</script>
+<!-- 书目与界面 -->
+<script src="data/books/index.js"></script>
+<script src="assets/js/ui/ui.js"></script>
+<script src="assets/js/ui/layout.js"></script>
+<script src="assets/js/ui/graph.js"></script>
+<script src="assets/js/ui/timeslider.js"></script>
+<script src="assets/js/views/common.js"></script>
+<script src="assets/js/views/notes.js"></script>
+<script src="assets/js/views/characters.js"></script>
+<script src="assets/js/views/entity.js"></script>
+<script src="assets/js/views/pages.js"></script>
+<script src="assets/js/views/events.js"></script>
+<script src="assets/js/views/families.js"></script>
+<script src="assets/js/views/info.js"></script>
+<script src="assets/js/views/mind.js"></script>
+<script src="assets/js/views/exporter.js"></script>
+<script src="assets/js/views/reader.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  // 看门狗：引擎脚本加载失败时给出明确提示，而不是留下一个空白页
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (window.LKG && LKG.app && LKG.app.ready) return;
+      var f = document.getElementById('fatal');
+      if (f) { f.classList.remove('hidden'); f.textContent = '知识图谱没有启动成功：可能是文件没有下载完整，或 index.html 没有和 assets、data 文件夹放在一起。'; }
+    }, 4000);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>LKG 数据形状</title>
+<base href="../">
+</head>
+<body data-result="running">
+<pre id="out">正在加载……</pre>
+
+<!-- 只需要引擎的核心部分 -->
+<script src="assets/js/core/util.js"></script>
+<script src="assets/js/core/registry.js"></script>
+<script src="assets/js/core/time.js"></script>
+<script src="assets/js/core/index.js"></script>
+<script src="assets/js/core/query.js"></script>
+<script src="assets/js/core/validate.js"></script>
+<script src="assets/js/core/loader.js"></script>
+<script>window.LKG = window.LKG || {}; LKG.cfg = { embedded: [] };</script>
+<script src="data/books/index.js"></script>
+<script>
+  // 列出真实数据里每种对象实际用到哪些字段（写文档、检查有没有漏掉字段时用）
+  var SKIP = /^_/;  // 装配时自动生成的内部字段
+  function kindOf(v) {
+    if (Array.isArray(v)) return '[' + (v.length ? kindOf(v[0]) : '') + ']';
+    if (v === null) return 'null';
+    if (typeof v === 'object') return '{' + Object.keys(v).filter(function (k) { return !SKIP.test(k); }).join(',') + '}';
+    return typeof v === 'string' && v.length > 40 ? 'string(长文本)' : JSON.stringify(v);
+  }
+  function shape(list, depth) {
+    var keys = {};
+    list.forEach(function (e) {
+      Object.keys(e).forEach(function (k) {
+        if (SKIP.test(k)) return;
+        var t = kindOf(e[k]);
+        (keys[k] = keys[k] || { n: 0, types: {} }).n++;
+        keys[k].types[t] = (keys[k].types[t] || 0) + 1;
+      });
+    });
+    return Object.keys(keys).map(function (k) {
+      var types = Object.keys(keys[k].types).sort(function (a, b) { return keys[k].types[b] - keys[k].types[a]; });
+      return '  ' + k + (keys[k].n < list.length ? '（' + keys[k].n + '/' + list.length + '）' : '') + ': ' + types.slice(0, 4).join(' | ');
+    }).join('\n');
+  }
+  LKG.loader.load(function () {
+    var book = LKG.registry.get('monte-cristo');
+    var lines = [];
+    lines.push('book.meta\n' + shape([book.meta]));
+    lines.push('phases\n' + shape(book.phases));
+    lines.push('characters\n' + shape(book.characters));
+    lines.push('personality\n' + shape(book.characters.filter(function (c) { return c.personality; }).map(function (c) { return c.personality; })));
+    lines.push('relations\n' + shape(book.relations));
+    lines.push('relations.history\n' + shape(book.relations.reduce(function (a, r) { return a.concat(r.history); }, [])));
+    lines.push('events\n' + shape(book.events));
+    lines.push('events.participants\n' + shape(book.events.reduce(function (a, e) { return a.concat(e.participants || []); }, [])));
+    lines.push('events.effects\n' + shape(book.events.reduce(function (a, e) { return a.concat(e.effects || []); }, [])));
+    lines.push('events.causes\n' + shape(book.events.reduce(function (a, e) { return a.concat(e.causes || []); }, [])));
+    lines.push('secrets\n' + shape(book.secrets));
+    lines.push('states\n' + shape(book.states));
+    lines.push('families\n' + shape(book.families));
+    lines.push('families.members\n' + shape(book.families.reduce(function (a, f) { return a.concat(f.members); }, [])));
+    lines.push('themes\n' + shape(book.themes));
+    lines.push('decisions\n' + shape(book.decisions));
+    lines.push('decisions.options\n' + shape(book.decisions.reduce(function (a, d) { return a.concat(d.options); }, [])));
+    lines.push('decisions.whatIf\n' + shape(book.decisions.filter(function (d) { return d.whatIf; }).map(function (d) { return d.whatIf; })));
+    lines.push('chapters\n' + shape(book.chapters));
+    var vals = function (list, key) { var s = {}; list.forEach(function (x) { s[x[key]] = 1; }); return Object.keys(s).join(' '); };
+    lines.push('states.state 取值：' + vals(book.states, 'state'));
+    lines.push('states.action 取值：' + vals(book.states.filter(function (s) { return s.action; }), 'action'));
+    lines.push('events.importance 取值：' + vals(book.events, 'importance'));
+    document.getElementById('out').textContent = lines.join('\n\n');
+    document.body.setAttribute('data-result', 'pass');
+  });
+</script>
+</body>
+</html>

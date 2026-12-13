@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- 开发用预览页：用示例数据启动完整的应用外壳，方便在没有真实数据时检查界面。
+     用法：tests/preview.html#/characters -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>预览 · 示例数据</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/views.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/"><span class="logo" aria-hidden="true">◎</span><span>文学知识图谱<small>PREVIEW</small></span></a>
+    <nav id="tabs" class="tabs" aria-label="主导航"></nav>
+    <div class="searchbox">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="search-input" class="field" type="search" placeholder="搜索…" aria-label="搜索" autocomplete="off">
+      <div id="search-results"></div>
+    </div>
+    <button id="menu-toggle" class="btn-icon" type="button" aria-label="打开菜单"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div id="bookbar" class="bookbar hidden"></div>
+<main id="main" class="page" tabindex="-1"></main>
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+<div id="toast" class="toast-root" aria-live="polite"></div>
+<div id="modal-root"></div>
+<div id="print-root"></div>
+<div id="fatal" class="fatal hidden" role="alert"></div>
+
+<script src="../assets/js/core/util.js"></script>
+<script src="../assets/js/core/registry.js"></script>
+<script src="../assets/js/core/time.js"></script>
+<script src="../assets/js/core/index.js"></script>
+<script src="../assets/js/core/query.js"></script>
+<script src="../assets/js/core/validate.js"></script>
+<script src="../assets/js/core/store.js"></script>
+<script src="../assets/js/core/router.js"></script>
+<script src="../assets/js/core/search.js"></script>
+<script src="../assets/js/core/loader.js"></script>
+<script>window.LKG = window.LKG || {}; LKG.cfg = { embedded: [] };</script>
+<script src="../assets/js/ui/ui.js"></script>
+<script src="../assets/js/ui/layout.js"></script>
+<script src="../assets/js/ui/graph.js"></script>
+<script src="../assets/js/ui/timeslider.js"></script>
+<script src="../assets/js/views/common.js"></script>
+<script src="../assets/js/views/notes.js"></script>
+<script src="../assets/js/views/characters.js"></script>
+<script src="../assets/js/views/entity.js"></script>
+<script src="../assets/js/views/pages.js"></script>
+<script src="../assets/js/views/events.js"></script>
+<script src="../assets/js/views/families.js"></script>
+<script src="../assets/js/views/info.js"></script>
+<script src="../assets/js/views/mind.js"></script>
+<script src="../assets/js/views/exporter.js"></script>
+<script src="../assets/js/views/reader.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="fixtures/sample/book.js"></script>
+<script src="fixtures/sample/characters.js"></script>
+<script src="fixtures/sample/relations.js"></script>
+<script src="fixtures/sample/events.js"></script>
+<script src="fixtures/sample/knowledge.js"></script>
+<script src="fixtures/sample/themes.js"></script>
+<script src="fixtures/sample/families.js"></script>
+<script src="fixtures/sample/decisions.js"></script>
+<script src="fixtures/sample/chapters.js"></script>
+<script>
+  LKG.catalog([{ id: 'sample', title: '渡口（示例数据）', author: '示例', dir: 'fixtures/sample/', files: [] }]);
+  LKG.cfg.embedded = ['sample'];
+  LKG.app.boot();
+</script>
+</body>
+</html>
